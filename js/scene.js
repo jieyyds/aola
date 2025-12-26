@@ -2376,8 +2376,13 @@ class Pet extends Role {
 
         ctx.save()
 
-        self.opacity = Math.max(0, Math.min(1, self.opacity))
-        ctx.globalAlpha = self.opacity;
+        // 如果是在捕捉中
+        if (self.isCatcheding) {
+            self.opacity = Math.max(0, Math.min(1, self.opacity))
+            ctx.globalAlpha = self.opacity;
+        } else {
+            ctx.globalAlpha = 1
+        }
 
         // 绘制图片
         ctx.drawImage(img, finalX, finalY);

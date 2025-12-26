@@ -14,6 +14,7 @@ class Main {
             isSwitchPetAnDoIt: true,                      // 换宠动画是否做
             isSwitchPetOver: false,                       // 缩小亚比完毕标识
             fightDownCount: 0,                            // 倒计时全局变量
+            currentTurnPet: null,                         // 当前回合的亚比
             // imgIdx: 1,                                 // 当前倒计时的index
             currentPetsIndex: 0,                          // 当前上场的宠物index
             button_item_info: {                           // 道具栏data
@@ -112,11 +113,11 @@ class Main {
             // },
             // 系别克制面板
             attriImgs: {},                                  // 存储系别图片路径的
-            attribute_panel_RR: {                           // 克制面板
-                pets_attri: 'fire',
-                boss_attri: 'ice',
-                RR: 'restrain'                              // 克制
-            },
+            // attribute_panel_RR: {                           // 克制面板
+            //     pets_attri: 'fire',
+            //     boss_attri: 'ice',
+            //     RR: 'restrain'                              // 克制
+            // },
             skill_panel_positions: {
                 w: 82.55,
                 h: 118.95,
@@ -826,6 +827,10 @@ class Main {
     // 游戏启动程序
     start() {
         let self = this
+
+        /**
+         * 静态数据
+         */
         // // 创建 loading 对象，绘制 loading 画面
         // self.loading = Animation.new({ type: 'loading' }, 'write', 55)
 
@@ -850,9 +855,16 @@ class Main {
         // 创建公共按钮对象
         // self.setCommonBtns(self.commonBtns_info)
 
-
         // // 创建 僵尸 实例对象数组，绘制僵尸
         // self.setRoles(self.boss_info)
+
+
+        /**
+         * 动态数据websocket
+         */
+        
+
+
         // 创建游戏引擎类
         self.game = Game.new()
     }

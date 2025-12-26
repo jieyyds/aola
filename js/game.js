@@ -4638,9 +4638,13 @@ class Game {
                 // 计算闪避和暴击
                 g.handleMissAndHit(_main.pets[0].currentSkill)
 
+                _main.currentTurnPet = _main.pets[0]
+
                 // 亚比做动画
                 window._main.pets[0].doAnimation(_main.pets[0].currentSkill, g, () => {
                     console.log('玩家技能动画完成');
+
+                    _main.currentTurnPet = _main.boss[0]
 
                     // 如果当前回合不能行动，还是要填充消息框
                     if (!_main.pets[0].currentIsAct) {
@@ -4692,6 +4696,8 @@ class Game {
             else {
                 g.currentSkill = skill
 
+                 _main.currentTurnPet = _main.boss[0]
+
                 // 计算闪避和暴击
                 g.handleMissAndHit(skill)
 
@@ -4714,6 +4720,8 @@ class Game {
                     g.currentSkill = _main.pets[0].currentSkill
                     window._main.pets[0].doAnimation(_main.pets[0].currentSkill, g, () => {
                         console.log('玩家技能动画完成');
+
+                        _main.currentTurnPet = _main.pets[0]
 
                         // 如果当前回合不能行动，还是要填充消息框
                         if (!_main.pets[0].currentIsAct) {
@@ -4780,7 +4788,7 @@ class Game {
             g.updateImage(window._main.pets, window._main.boss)
             // 绘制异常
             g.drawStatus()
-            if (_main.isPlayerTurn) {
+            if (_main.currentTurnPet && _main.currentTurnPet.type === 'pets') {
                 // 绘制BOSS - 冰拳艾斯
                 g.drawBoss()
                 // 绘制自己的宠物 - 神武月
